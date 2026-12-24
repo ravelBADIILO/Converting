@@ -13,13 +13,14 @@
         body {
             font-family: 'Arial', sans-serif;
             background: linear-gradient(135deg, #0d1b2a, #1b263b, #772953);
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             color: white;
             text-align: center;
-            overflow: hidden;
+            overflow-x: hidden;
+            padding: 20px;
         }
         .snowflake {
             position: absolute;
@@ -33,14 +34,16 @@
         }
         .card {
             background: rgba(255, 255, 255, 0.18);
-            padding: 60px;
+            padding: 40px 25px;
             border-radius: 30px;
             box-shadow: 0 0 50px #ff0000, 0 0 80px #00ff66;
             backdrop-filter: blur(10px);
             z-index: 10;
+            max-width: 500px;
+            width: 100%;
         }
         h1 {
-            font-size: 55px;
+            font-size: clamp(28px, 7vw, 55px);
             margin-bottom: 25px;
             color: #ffd700;
             text-shadow: 0 0 15px gold;
@@ -51,11 +54,11 @@
             to { text-shadow: 0 0 35px #ff6600; }
         }
         p {
-            font-size: 24px;
+            font-size: clamp(16px, 4vw, 24px);
             line-height: 1.7;
         }
         .emoji {
-            font-size: 70px;
+            font-size: clamp(40px, 12vw, 70px);
             margin-bottom: 20px;
         }
     </style>
@@ -71,9 +74,9 @@
         <div class="emoji">🎄🎁⭐</div>
         <h1>MERRY CHRISTMAS, ELLA!</h1>
         <p>
-            Nawa'y mapuno ng Love,<br>
-            Piece, and Joy <br>
-            ang iyong Pamilya ngayong Pasko!<br><br>
+            Nawa'y mapuno ng pagmamahal,<br>
+            kapayapaan, at kaligayahan<br>
+            ang iyong tahanan ngayong Pasko!<br><br>
             ✨ Maligayang Pasko sa iyo, Ella! ✨
         </p>
     </div>
