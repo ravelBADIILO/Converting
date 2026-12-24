@@ -55,7 +55,8 @@
         }
         p {
             font-size: clamp(16px, 4vw, 24px);
-            line-height: 1.7;
+            line-height: 1.8;
+            margin-bottom: 15px;
         }
         .emoji {
             font-size: clamp(40px, 12vw, 70px);
@@ -67,8 +68,9 @@
             border-radius: 15px;
             border: none;
             font-size: 18px;
-            margin: 20px 0;
+            margin: 15px auto;
             text-align: center;
+            display: block;
         }
         button {
             padding: 15px 35px;
@@ -79,6 +81,8 @@
             font-weight: bold;
             font-size: 18px;
             cursor: pointer;
+            display: block;
+            margin: 0 auto;
         }
         #greeting {
             display: none;
@@ -99,16 +103,15 @@
         <div id="inputBox">
             <p>Ilagay ang Pangalan sa box</p>
             <input type="text" id="nameInput" placeholder="Hal. Ella">
-            <br>
             <button onclick="showGreeting()">Ipakita ang Pagbati!</button>
         </div>
 
         <div id="greeting">
             <h1 id="greetName"></h1>
             <p>
-                Nawa'y mapuno ng love,<br>
-                Piece, at joy <br>
-                ang iyong Pamilya ngayong Pasko!<br><br>
+                Nawa'y mapuno ng pagmamahal,<br>
+                kapayapaan, at kagalakan<br>
+                ang iyong pamilya ngayong Pasko!<br><br>
                 ✨ Maligayang Pasko! ✨
             </p>
         </div>
