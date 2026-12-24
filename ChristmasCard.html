@@ -12,44 +12,68 @@
         }
         body {
             font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #1a472a, #2d5a3f, #8b0000);
+            background: linear-gradient(135deg, #0d1b2a, #1b263b, #772953);
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             color: white;
             text-align: center;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            color: #ffffff;
+            font-size: 24px;
+            animation: fall 6s linear infinite;
+        }
+        @keyframes fall {
+            0% { top: -50px; }
+            100% { top: 100vh; }
         }
         .card {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 50px;
-            border-radius: 20px;
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.18);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 0 50px #ff0000, 0 0 80px #00ff66;
+            backdrop-filter: blur(10px);
+            z-index: 10;
         }
         h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
+            font-size: 55px;
+            margin-bottom: 25px;
             color: #ffd700;
+            text-shadow: 0 0 15px gold;
+            animation: glow 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 15px gold; }
+            to { text-shadow: 0 0 35px #ff6600; }
         }
         p {
-            font-size: 22px;
-            line-height: 1.6;
+            font-size: 24px;
+            line-height: 1.7;
         }
         .emoji {
-            font-size: 60px;
-            margin-bottom: 15px;
+            font-size: 70px;
+            margin-bottom: 20px;
         }
     </style>
 </head>
 <body>
+    <div class="snowflake">❄</div>
+    <div class="snowflake" style="left:20%;animation-delay:1s;">❄</div>
+    <div class="snowflake" style="left:40%;animation-delay:2s;">❄</div>
+    <div class="snowflake" style="left:60%;animation-delay:3s;">❄</div>
+    <div class="snowflake" style="left:80%;animation-delay:4s;">❄</div>
+
     <div class="card">
         <div class="emoji">🎄🎁⭐</div>
         <h1>MERRY CHRISTMAS, ELLA!</h1>
         <p>
-            Nawa'y mapuno ng pagmamahal,<br>
-            kapayapaan, at kaligayahan<br>
-            ang iyong tahanan ngayong Pasko!<br><br>
+            Nawa'y mapuno ng Love,<br>
+            Piece, and Joy <br>
+            ang iyong Pamilya ngayong Pasko!<br><br>
             ✨ Maligayang Pasko sa iyo, Ella! ✨
         </p>
     </div>
