@@ -1,9 +1,10 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>✨ Your New Year Wish ✨</title>
+    <title>🎆 Happy New Year!</title>
     <style>
         * {
             margin: 0;
@@ -36,9 +37,31 @@
             margin-bottom: 18px;
             text-shadow: 0 0 15px #ff4500;
         }
-        p {
-            font-size: 1.15rem;
-            margin-top:12px;
+        h2 {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            border: none;
+            margin-bottom: 16px;
+        }
+        button {
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            background: #ff4500;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 14px #ff4500;
+        }
+        button:hover {
+            background: #ff6347;
         }
         canvas {
             position: fixed;
@@ -51,15 +74,13 @@
 <body>
     <canvas id="fireworks"></canvas>
     <div class="container">
-        <h1>✨ Happy New Year, <span id="displayName"></span>! ✨</h1>
-        <p>May this new year bring you lots of joy, blessings, success, good health, and endless happiness! 🎉</p>
+        <h1>🎆 HAPPY NEW YEAR 🎆</h1>
+        <h2>Enter your name to get your greeting!</h2>
+        <input type="text" id="nameInput" placeholder="Type your name here...">
+        <button onclick="goToGreetingPage()">Get My Wish!</button>
     </div>
 
     <script>
-        const name = localStorage.getItem("userName");
-        document.getElementById("displayName").innerText = name;
-
-        // Fireworks Animation
         const canvas = document.getElementById('fireworks');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
@@ -118,6 +139,13 @@
 
         setInterval(createFirework, 750);
         animate();
+
+        function goToGreetingPage(){
+            let name = document.getElementById('nameInput').value.trim();
+            if(name === "") name = "Friend";
+            localStorage.setItem("userName", name);
+            window.location.href = "greeting.html";
+        }
 
         window.addEventListener('resize', () => {
             canvas.width = window.innerWidth;
