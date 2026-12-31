@@ -1,10 +1,10 @@
-<!-- index.html -->
+<!-- greeting.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎆 Happy New Year!</title>
+    <title>✨ Your New Year Wish ✨</title>
     <style>
         * {
             margin: 0;
@@ -23,45 +23,14 @@
             overflow-x: hidden;
             padding: 20px;
         }
-        .container {
-            background: rgba(0, 0, 0, 0.55);
-            padding: 35px;
-            border-radius: 22px;
-            box-shadow: 0 0 35px #ffd700;
-            max-width: 450px;
-            width: 100%;
-        }
         h1 {
-            font-size: clamp(2rem, 6vw, 3.3rem);
+            font-size: clamp(2.3rem, 7vw, 4rem);
             color: #ffd700;
-            margin-bottom: 18px;
-            text-shadow: 0 0 15px #ff4500;
+            text-shadow: 0 0 20px #ff4500;
         }
-        h2 {
-            font-size: clamp(1.3rem, 4vw, 2rem);
-            margin-bottom: 25px;
-        }
-        input {
-            width: 100%;
-            padding: 14px;
-            font-size: 1.1rem;
-            border-radius: 12px;
-            border: none;
-            margin-bottom: 16px;
-        }
-        button {
-            padding: 14px 32px;
-            font-size: 1.1rem;
-            background: #ff4500;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 0 14px #ff4500;
-        }
-        button:hover {
-            background: #ff6347;
+        p {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-top: 30px;
         }
         canvas {
             position: fixed;
@@ -73,14 +42,13 @@
 </head>
 <body>
     <canvas id="fireworks"></canvas>
-    <div class="container">
-        <h1>🎆 HAPPY NEW YEAR 🎆</h1>
-        <h2>Enter your name to get your greeting!</h2>
-        <input type="text" id="nameInput" placeholder="Type your name here...">
-        <button onclick="goToGreetingPage()">Get My Wish!</button>
-    </div>
+    <h1>✨ Happy New Year, <span id="displayName"></span>! ✨</h1>
+    <p>May this new year bring you lots of joy, blessings, success, good health, and endless happiness! 🎉</p>
 
     <script>
+        const name = localStorage.getItem("userName");
+        document.getElementById("displayName").innerText = name;
+
         const canvas = document.getElementById('fireworks');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
@@ -139,13 +107,6 @@
 
         setInterval(createFirework, 750);
         animate();
-
-        function goToGreetingPage(){
-            let name = document.getElementById('nameInput').value.trim();
-            if(name === "") name = "Friend";
-            localStorage.setItem("userName", name);
-            window.location.href = "greeting.html";
-        }
 
         window.addEventListener('resize', () => {
             canvas.width = window.innerWidth;
